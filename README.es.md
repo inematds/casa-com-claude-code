@@ -41,6 +41,8 @@ El verificador lee una lista en el formato YAML moderno y limita las acciones a 
 
 Puedes editar los archivos sin autenticarte en Home Assistant. El servidor MCP oficial se incorporó en Home Assistant 2025.2. La documentación consultada el 22/12/2026 describe una URL principal configurable y opciones que dependen de la versión. Para explorarlo, empieza con una instancia de prueba, desactiva la exposición general, selecciona únicamente las herramientas y entidades necesarias y habilita el modo de solo lectura en la URL principal si está disponible. Consulta la documentación de la versión instalada antes de autenticarte. El flujo del kit no crea tokens, no activa MCP ni requiere publicar la instancia en Internet.
 
+En la versión de la documentación consultada, abre **Configuración → Sistema → IA**, habilita el protocolo y copia la **URL principal**. Configura las herramientas expuestas antes de conectar. En Claude Code, registra el punto de acceso con `claude mcp add --transport http --scope local home-assistant '<URL principal>'` y usa `/mcp` solo si la instancia anuncia un método de autenticación compatible. El cliente debe poder acceder a esa dirección. Si el inicio de sesión es incompatible, sigue con archivos locales. Esta conexión quedó sin probar.
+
 - [Servidor MCP de Home Assistant](https://www.home-assistant.io/integrations/mcp_server/)
 - [MCP en Claude Code](https://code.claude.com/docs/en/mcp)
 - [Automatizaciones en YAML](https://www.home-assistant.io/docs/automation/yaml/)

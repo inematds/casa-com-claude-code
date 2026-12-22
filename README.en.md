@@ -41,6 +41,8 @@ The checker reads a list in modern YAML format and allows only actions that turn
 
 You can edit files without signing in to Home Assistant. The official MCP server was introduced in Home Assistant 2025.2. The documentation reviewed on December 22, 2026, describes a configurable primary URL and options that vary by version. To explore, start with a test instance, disable broad exposure, select only the tools and entities you need, and enable read-only access on the primary URL if available. Check the documentation for your installed version before authenticating. The kit’s workflow requires no tokens, MCP activation, or public internet access to the instance.
 
+In the version documented at the time of review, open **Settings → System → AI**, enable the protocol, and copy the **Main URL**. Configure the exposed tools before connecting. In Claude Code, register the endpoint with `claude mcp add --transport http --scope local home-assistant '<Main URL>'` and use `/mcp` only when the instance advertises a compatible authentication method. The client needs network access to the address. If authentication is incompatible, use the file-only workflow. This connection was not tested.
+
 - [Home Assistant MCP server](https://www.home-assistant.io/integrations/mcp_server/)
 - [MCP in Claude Code](https://code.claude.com/docs/en/mcp)
 - [YAML automations](https://www.home-assistant.io/docs/automation/yaml/)
