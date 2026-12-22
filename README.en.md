@@ -47,3 +47,5 @@ In the version documented at the time of review, open **Settings → System → 
 - [MCP in Claude Code](https://code.claude.com/docs/en/mcp)
 - [YAML automations](https://www.home-assistant.io/docs/automation/yaml/)
 - [Configuration check](https://www.home-assistant.io/actions/homeassistant.check_config/)
+
+Run `python conferir.py novas-propostas.yaml` as well if you generated a proposal. The reusable sandbox includes [six everyday prompts](bancada/PEDIDOS.md) and the [scene and dashboard exercises in Portuguese](bancada/CENA-E-PAINEL.md) show what to compare and how to test in the interface.

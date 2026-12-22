@@ -21,3 +21,5 @@ Request in Portuguese → YAML proposal → local check → human review
 5. 🧠 Back up the test instance before copying any changes. Merge the files without overwriting the existing configuration. Validate with `homeassistant.check_config`, review the entities, and check one trace per automation. No test was run on a home installation.
 
 The check runs on demand and prints its results in the terminal. If an automation behaves unexpectedly in your Home Assistant test instance, pause it in the editor. Read the trace before making changes. If the check blocks an out-of-scope action, leave it out of the configuration and review it manually.
+
+Run `python conferir.py novas-propostas.yaml` as well if you generated a proposal. The reusable sandbox includes [six everyday prompts](bancada/PEDIDOS.md) and the [scene and dashboard exercises in Portuguese](bancada/CENA-E-PAINEL.md) show what to compare and how to test in the interface.

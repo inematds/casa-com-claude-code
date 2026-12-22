@@ -1,13 +1,48 @@
 """Verifica o subconjunto de automações YAML usado no kit."""
 import argparse
+from datetime import time
+import math
 import re
 from pathlib import Path
 
-import yaml
+try:
+    import yaml
+except ModuleNotFoundError:
+    yaml = None
 
 ALVOS = {"light": {"turn_on", "turn_off"}, "fan": {"turn_on", "turn_off"}}
 SENSIVEL = re.compile(r"gas|gás|fechadura|alarme", re.IGNORECASE)
 ENTIDADE = re.compile(r"[a-z_]+\.[a-z0-9_]+")
+
+
+def entidade(value):
+    return isinstance(value, str) and ENTIDADE.fullmatch(value) is not None
+
+
+def gatilho_valido(step):
+    tipo = step["trigger"]
+    if tipo == "time":
+        try:
+            time.fromisoformat(step.get("at", ""))
+        except (TypeError, ValueError):
+            return False
+        return True
+    if tipo == "state":
+        return entidade(step.get("entity_id")) and any(
+            isinstance(step.get(key), str) and step[key] for key in ("from", "to")
+        )
+    if tipo == "numeric_state":
+        limits = [step[key] for key in ("above", "below") if key in step]
+        return entidade(step.get("entity_id")) and bool(limits) and all(
+            type(limit) in (int, float) and math.isfinite(limit) for limit in limits
+        )
+    return False
+
+
+def condicao_valida(step):
+    return (isinstance(step, dict) and step.get("condition") == "state"
+            and entidade(step.get("entity_id")) and isinstance(step.get("state"), str)
+            and bool(step["state"]))
 
 
 def verificar(item):
@@ -24,10 +59,11 @@ def verificar(item):
             or not step[singular].strip() for step in steps
         ):
             return f"preencha {key} com a chave {singular}"
-    if not isinstance(item.get("conditions", []), list) or any(
-        not isinstance(condition, dict) for condition in item.get("conditions", [])
-    ):
-        return "conditions deve ser uma lista de mapas"
+    if not all(gatilho_valido(step) for step in item["triggers"]):
+        return "gatilho incompleto ou fora do subconjunto: horário, estado ou limiar numérico"
+    conditions = item.get("conditions", [])
+    if not isinstance(conditions, list) or not all(condicao_valida(step) for step in conditions):
+        return "condição incompleta ou fora do subconjunto de condições por estado"
     for step in item["actions"]:
         domain, _, action = step["action"].partition(".")
         if action not in ALVOS.get(domain, set()) or set(step) != {"action", "target"}:
@@ -50,6 +86,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("arquivo", type=Path)
     args = parser.parse_args()
+    if yaml is None:
+        parser.exit(2, "PyYAML indisponível neste Python. Use o ambiente descrito no README.\n")
     try:
         items = yaml.safe_load(args.arquivo.read_text(encoding="utf-8"))
     except (OSError, UnicodeError, yaml.YAMLError) as error:

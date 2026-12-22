@@ -21,3 +21,5 @@ Pedido em português → proposta em YAML → triagem local → revisão humana
 5. 🧠 Faça o backup da instância de teste antes de copiar alterações. Mescle arquivos sem substituir a configuração existente. Valide com `homeassistant.check_config`, revise entidades e verifique um traço por automação. A instalação residencial ficou sem teste.
 
 A triagem roda sob demanda e imprime no terminal. No Home Assistant de teste, pause a automação pelo editor caso o comportamento seja inesperado. Leia o traço antes de ajustar. Se a triagem barrar uma ação fora do escopo, mantenha-a fora da configuração e revise-a manualmente.
+
+Confira também `python conferir.py novas-propostas.yaml` se tiver gerado uma proposta. A bancada reutilizável inclui [seis pedidos cotidianos](bancada/PEDIDOS.md), e [os exercícios de cena e painel](bancada/CENA-E-PAINEL.md) mostram o que comparar e como testar na interface.

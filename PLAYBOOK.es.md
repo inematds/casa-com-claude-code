@@ -21,3 +21,5 @@ Solicitud en portugués → propuesta en YAML → revisión local → revisión 
 5. 🧠 Haz una copia de seguridad de la instancia de prueba antes de copiar los cambios. Integra los archivos sin reemplazar la configuración existente. Valida con `homeassistant.check_config`, revisa las entidades y verifica una traza por automatización. La instalación en el hogar quedó pendiente de prueba.
 
 La revisión local se ejecuta bajo demanda e imprime los resultados en la terminal. En la instancia de prueba de Home Assistant, pausa la automatización desde el editor si se comporta de forma inesperada. Lee la traza antes de hacer ajustes. Si la revisión bloquea una acción fuera del alcance previsto, mantenla fuera de la configuración y revísala manualmente.
+
+Ejecuta también `python conferir.py novas-propostas.yaml` si generaste una propuesta. El banco reutilizable incluye [seis pedidos cotidianos](bancada/PEDIDOS.md) y los [ejercicios de escena y panel en portugués](bancada/CENA-E-PAINEL.md) muestran qué comparar y cómo probar en la interfaz.

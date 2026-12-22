@@ -47,3 +47,5 @@ Na versão da documentação consultada, abra **Configurações → Sistema → 
 - [MCP no Claude Code](https://code.claude.com/docs/en/mcp)
 - [Automações YAML](https://www.home-assistant.io/docs/automation/yaml/)
 - [Conferência da configuração](https://www.home-assistant.io/actions/homeassistant.check_config/)
+
+Confira também `python conferir.py novas-propostas.yaml` se tiver gerado uma proposta. A bancada reutilizável inclui [seis pedidos cotidianos](bancada/PEDIDOS.md), e [os exercícios de cena e painel](bancada/CENA-E-PAINEL.md) mostram o que comparar e como testar na interface.
