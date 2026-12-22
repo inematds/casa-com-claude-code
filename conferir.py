@@ -12,6 +12,7 @@ except ModuleNotFoundError:
 
 ALVOS = {"light": {"turn_on", "turn_off"}, "fan": {"turn_on", "turn_off"}}
 SENSIVEL = re.compile(r"gas|gás|fechadura|alarme", re.IGNORECASE)
+DIAS = {"mon", "tue", "wed", "thu", "fri", "sat", "sun"}
 ENTIDADE = re.compile(r"[a-z_]+\.[a-z0-9_]+")
 
 
@@ -40,9 +41,14 @@ def gatilho_valido(step):
 
 
 def condicao_valida(step):
-    return (isinstance(step, dict) and step.get("condition") == "state"
-            and entidade(step.get("entity_id")) and isinstance(step.get("state"), str)
-            and bool(step["state"]))
+    if not isinstance(step, dict):
+        return False
+    if step.get("condition") == "time":
+        days = step.get("weekday")
+        return (set(step) == {"condition", "weekday"} and isinstance(days, list)
+                and bool(days) and all(isinstance(day, str) and day in DIAS for day in days))
+    return (step.get("condition") == "state" and entidade(step.get("entity_id"))
+            and isinstance(step.get("state"), str) and bool(step["state"]))
 
 
 def verificar(item):
@@ -63,7 +69,7 @@ def verificar(item):
         return "gatilho incompleto ou fora do subconjunto: horário, estado ou limiar numérico"
     conditions = item.get("conditions", [])
     if not isinstance(conditions, list) or not all(condicao_valida(step) for step in conditions):
-        return "condição incompleta ou fora do subconjunto de condições por estado"
+        return "condição incompleta ou fora do subconjunto de condições por estado ou dia da semana"
     for step in item["actions"]:
         domain, _, action = step["action"].partition(".")
         if action not in ALVOS.get(domain, set()) or set(step) != {"action", "target"}:

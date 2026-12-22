@@ -1,0 +1,5 @@
+# Falhas corrigidas
+
+| Data | O que quebrou | Menor correção | Tipo |
+| --- | --- | --- | --- |
+| 2026-12-22 | A primeira triagem aceitava gatilho sem horário e condição vazia. A proposta de segunda a sexta foi rejeitada como condição fora do escopo. | Validar campos obrigatórios de gatilhos, condições por estado e dias da semana. Reexecutar as seis propostas comuns, a medição original e os casos incompletos. | prompt |
