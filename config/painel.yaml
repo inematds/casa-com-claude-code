@@ -1,0 +1,8 @@
+views:
+  - title: Bancada
+    cards:
+      - type: entities
+        entities:
+          - light.sala
+          - light.corredor
+          - sensor.umidade_banheiro

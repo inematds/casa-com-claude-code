@@ -1,0 +1,10 @@
+default_config:
+automation manual: !include automacoes.yaml
+scene manual: !include cenas.yaml
+lovelace:
+  dashboards:
+    casa-bancada:
+      mode: yaml
+      title: Bancada
+      show_in_sidebar: true
+      filename: painel.yaml

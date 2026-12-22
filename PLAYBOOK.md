@@ -1,0 +1,23 @@
+# Monte uma bancada de automações de casa
+
+Você escreve a rotina em português, obtém uma proposta e aplica uma triagem estática local. Use Python 3 e PyYAML 6. A conferência local é gratuita e foi medida nesta máquina em 22/12/2026. A geração pede uma assinatura ativa do Claude Code. A etapa residencial depende de uma instalação de teste.
+
+```text
+Pedido em português → proposta em YAML → triagem local → revisão humana
+```
+
+- `CLAUDE.md` orienta o agente e exige backup e revisão.
+- `conferir.py` lê um arquivo de automações e imprime o resultado por proposta.
+- `config/configuration.yaml` liga os exemplos de automação, cena e painel.
+- `config/automacoes.yaml`, `config/cenas.yaml` e `config/painel.yaml` são os exemplos.
+- `bancada/` guarda os pedidos, a saída preservada e o resultado observado.
+
+## Da pasta vazia à primeira conferência
+
+1. 🧠 Crie a cópia. Use os arquivos públicos ou copie `conferir.py`, `CLAUDE.md`, `config/` e `bancada/` da sua cópia para uma pasta vazia. Confira com `ls config` → quatro arquivos YAML.
+2. ⚙️ Prepare o Python. Rode `python3 -m venv .venv`, `. .venv/bin/activate` e `python -m pip install 'PyYAML>=6,<7'`. Confira `python -c 'import yaml; print(yaml.__version__)'` → versão 6.
+3. 🤖 Gere propostas opcionais com `claude -p --tools '' < bancada/PEDIDO-MEDIDO.md > novas-propostas.yaml`, usando a assinatura e sem chaves de API no ambiente. Use apenas o documento YAML caso a resposta tenha cercas Markdown. Para repetir exatamente a triagem medida, use o arquivo preservado.
+4. ⚙️ Rode `python conferir.py bancada/propostas.yaml` → cinco passaram, uma barrada, código 1. Rode `python conferir.py config/automacoes.yaml` → cinco passaram, zero barradas, código 0.
+5. 🧠 Faça o backup da instância de teste antes de copiar alterações. Mescle arquivos sem substituir a configuração existente. Valide com `homeassistant.check_config`, revise entidades e verifique um traço por automação. A instalação residencial ficou sem teste.
+
+A triagem roda sob demanda e imprime no terminal. No Home Assistant de teste, pause a automação pelo editor caso o comportamento seja inesperado. Leia o traço antes de ajustar. Se a triagem barrar uma ação fora do escopo, mantenha-a fora da configuração e revise-a manualmente.

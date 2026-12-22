@@ -1,0 +1,4 @@
+- id: bancada_leitura
+  name: Luz de leitura
+  entities:
+    light.sala: "on"

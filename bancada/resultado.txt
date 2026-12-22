@@ -1,0 +1,7 @@
+1: PASSOU
+2: PASSOU
+3: PASSOU
+4: PASSOU
+5: PASSOU
+6: BARROU — ação fora do escopo. Revise e confirme manualmente
+5 passaram, 1 barradas

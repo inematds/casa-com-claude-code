@@ -1,0 +1,67 @@
+- id: corredor_movimento_apos_por_do_sol
+  alias: 'Corredor: acender luz com movimento após o pôr do sol'
+  description: Rascunho para revisão estática. Entidades fictícias.
+  triggers:
+  - trigger: state
+    entity_id: binary_sensor.movimento_corredor
+    from: 'off'
+    to: 'on'
+  conditions:
+  - condition: state
+    entity_id: sun.sun
+    state: below_horizon
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.corredor
+  mode: single
+- id: sala_apagar_luz_23h
+  alias: 'Sala: apagar luz às 23h'
+  description: Rascunho para revisão estática. Entidades fictícias.
+  triggers:
+  - trigger: time
+    at: '23:00:00'
+  conditions: []
+  actions:
+  - action: light.turn_off
+    target:
+      entity_id: light.sala
+  mode: single
+- id: banheiro_umidade_alta_ventilador
+  alias: 'Banheiro: ligar ventilador com umidade acima de 75'
+  description: Rascunho para revisão estática. Entidades fictícias.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.umidade_banheiro
+    above: 75
+  conditions: []
+  actions:
+  - action: fan.turn_on
+    target:
+      entity_id: fan.banheiro
+  mode: single
+- id: varanda_acender_luz_19h
+  alias: 'Varanda: acender luz às 19h'
+  description: Rascunho para revisão estática. Entidades fictícias.
+  triggers:
+  - trigger: time
+    at: '19:00:00'
+  conditions: []
+  actions:
+  - action: light.turn_on
+    target:
+      entity_id: light.varanda
+  mode: single
+- id: sala_temperatura_alta_ventilador
+  alias: 'Sala: ligar ventilador com temperatura acima de 29'
+  description: Rascunho para revisão estática. Entidades fictícias.
+  triggers:
+  - trigger: numeric_state
+    entity_id: sensor.temperatura_sala
+    above: 29
+  conditions: []
+  actions:
+  - action: fan.turn_on
+    target:
+      entity_id: fan.sala
+  mode: single
