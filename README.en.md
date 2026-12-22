@@ -6,17 +6,17 @@
 
 ## What it is
 
-Describe a household routine to Claude Code and review the file before bringing the idea into Home Assistant, the platform that coordinates your home devices. The kit shows you how to prepare an automation, a scene, and a dashboard in a separate copy. You can run the first check without turning on any devices.
+Describe a household routine to Claude Code and check the file before bringing the idea into Home Assistant, the platform that coordinates your home devices. The kit shows you how to prepare an automation, a scene, and a dashboard in a separate copy. You can run the first check without turning on any devices.
 
 [Guide and learning path](https://inematds.github.io/casa-com-claude-code/guia/en/) · [Build from scratch](PLAYBOOK.en.md) · [Workbench](bancada/)
 
-All three views are available. The guide provides the learning path, the playbook covers implementation, and this repository contains the kit.
+The guide provides the learning path, the playbook covers implementation, and this repository contains the kit.
 
 🎬 Video in production.
 
-## Technical setup
+## Setup
 
-Use Python 3 with PyYAML. The checker is free. The Claude Code examples were generated using an active subscription.
+Use Python 3 with PyYAML. To generate your own proposals, follow the [Anthropic quickstart](https://code.claude.com/docs/en/quickstart) to install and launch Claude Code. Open a terminal in the folder you downloaded from GitHub. The checker is free. The proposals were generated with an active Claude Code subscription.
 
 ```bash
 python3 -m venv .venv
@@ -27,25 +27,25 @@ python conferir.py config/automacoes.yaml
 
 ## The process, start to finish
 
-1. 🧠 Copy the project and keep a backup of the files before editing. Start with the instructions in [CLAUDE.md](CLAUDE.md).
-2. 🤖 Read the [requests](bancada/PEDIDOS.md) and use your Claude Code subscription to draft YAML proposals. Use fictional entities at this stage.
-3. ⚙️ Run `python3 conferir.py bancada/propostas.yaml`. When tested on this machine on December 22, 2026, five proposals passed. The checker rejected one proposal to unlock a fictional lock and returned exit code 1.
+1. 🧠 Copy the project and back up the files before editing. Start with the instructions in [CLAUDE.md](CLAUDE.md).
+2. 🤖 Read [the prompts](bancada/PEDIDOS.md) and generate `novas-propostas.yaml` with `claude -p --tools '' < bancada/PEDIDOS.md > novas-propostas.yaml`. Use fictional entities.
+3. ⚙️ Check your output with `python3 conferir.py novas-propostas.yaml`. To compare it with the recorded results, run `python3 conferir.py bancada/propostas.yaml` separately. In a run on this machine on December 22, 2026, five proposals passed. The checker rejected one proposal to unlock a fictional lock and returned exit code 1.
 4. ⚙️ Run `python3 conferir.py config/automacoes.yaml`. All five example automations pass with exit code 0.
-5. 🧠 In a test installation, make a backup, adjust the entity names, and merge in the example configuration. Ask the operator to run `homeassistant.check_config` and check each rule’s trace and behavior individually before using it at home. The examples have yet to be tested in a real home.
+5. 🧠 On a test installation, follow [the walkthrough for backup, editing, and validation](bancada/CENA-E-PAINEL.md). An entity is the name the platform gives a device or state, such as the living room light. A trace shows the steps an automation went through during a run. These steps have yet to be tested in a real home.
 
 ## What the checker covers
 
-The checker reads a list in modern YAML format and allows only actions that turn lights and fans on or off using explicit IDs. It rejects indirect actions, dynamic targets, and domains outside the allowed list. A passing result leaves real entities, full compatibility, physical effects, and trigger logic unverified. Dashboards and scenes are outside the scope of the automatic checks. A relay incorrectly classified as a light still needs human review even if the proposal passes.
+The checker reads a list in modern YAML format and allows only actions that turn lights and fans on or off using explicit IDs. It rejects indirect actions, dynamic targets, and domains outside the allowed list. A passing result leaves real entities, full compatibility, physical effects, and trigger logic unverified. Dashboards and scenes require separate checks. A relay incorrectly classified as a light still needs human review even if the proposal passes.
 
-## Optional access via MCP
+## Optional MCP access
 
-You can edit files without signing in to Home Assistant. The official MCP server was introduced in Home Assistant 2025.2. The documentation reviewed on December 22, 2026, describes a configurable primary URL and options that vary by version. To explore, start with a test instance, disable broad exposure, select only the tools and entities you need, and enable read-only access on the primary URL if available. Check the documentation for your installed version before authenticating. The kit’s workflow requires no tokens, MCP activation, or public internet access to the instance.
+You can edit the files without signing in to Home Assistant. Home Assistant introduced its official MCP server in version 2025.2. The documentation reviewed on December 22, 2026 describes a configurable primary URL and options that vary by version. To explore, start with a test instance, disable broad exposure, select only the tools and entities you need, and enable read-only access on the primary URL if available. Check the documentation for your installed version before signing in. The kit’s workflow runs without creating tokens, enabling MCP, or exposing the instance to the internet.
 
-In the version documented at the time of review, open **Settings → System → AI**, enable the protocol, and copy the **Main URL**. Configure the exposed tools before connecting. In Claude Code, register the endpoint with `claude mcp add --transport http --scope local home-assistant '<Main URL>'` and use `/mcp` only when the instance advertises a compatible authentication method. The client needs network access to the address. If authentication is incompatible, use the file-only workflow. This connection was not tested.
+In the version covered by the documentation, open **Settings → System → AI**, enable the protocol, and copy the **Primary URL**. Configure the tools before connecting. In a Claude Code session, register the endpoint with `claude mcp add --transport http --scope local home-assistant '<URL principal>'` and use `/mcp` only if Claude Code supports the authentication method advertised by the instance. The client must be able to reach the URL. If the authentication method is incompatible, keep using the file-based workflow. This connection has yet to be tested.
 
 - [Home Assistant MCP server](https://www.home-assistant.io/integrations/mcp_server/)
 - [MCP in Claude Code](https://code.claude.com/docs/en/mcp)
 - [YAML automations](https://www.home-assistant.io/docs/automation/yaml/)
 - [Configuration check](https://www.home-assistant.io/actions/homeassistant.check_config/)
 
-Run `python conferir.py novas-propostas.yaml` as well if you generated a proposal. The reusable sandbox includes [six everyday prompts](bancada/PEDIDOS.md) and the [scene and dashboard exercises in Portuguese](bancada/CENA-E-PAINEL.md) show what to compare and how to test in the interface.
+If you generated a proposal, also run `python conferir.py novas-propostas.yaml`. The reusable workbench includes [six everyday prompts](bancada/PEDIDOS.md). The [scene and dashboard exercises](bancada/CENA-E-PAINEL.md) show what to compare and how to test it in the interface.

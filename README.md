@@ -16,7 +16,7 @@ As três visões estão disponíveis: trilha no guia, implementação no playboo
 
 ## Instalação técnica
 
-Use Python 3 com PyYAML. O conferidor é gratuito. A geração com Claude Code usou assinatura ativa.
+Use Python 3 com PyYAML. Se quiser gerar suas propostas, instale e abra o Claude Code pelo [guia da Anthropic](https://code.claude.com/docs/en/quickstart). Abra um terminal na pasta que recebeu do GitHub. O conferidor é gratuito. A geração com Claude Code usou assinatura ativa.
 
 ```bash
 python3 -m venv .venv
@@ -28,10 +28,10 @@ python conferir.py config/automacoes.yaml
 ## O processo, do início ao fim
 
 1. 🧠 Copie o projeto e reserve uma cópia dos arquivos antes de editar. Comece pelas instruções em [CLAUDE.md](CLAUDE.md).
-2. 🤖 Leia [os pedidos](bancada/PEDIDOS.md) e faça uma proposta em YAML pela assinatura do Claude Code. Use entidades inventadas nesta etapa.
-3. ⚙️ Rode `python3 conferir.py bancada/propostas.yaml`. Medido em 22/12/2026 nesta máquina: cinco passaram, uma proposta de destrancar fechadura fictícia foi barrada, com código 1.
+2. 🤖 Leia [os pedidos](bancada/PEDIDOS.md) e gere `novas-propostas.yaml` com `claude -p --tools '' < bancada/PEDIDOS.md > novas-propostas.yaml`. Use entidades inventadas.
+3. ⚙️ Confira sua saída com `python3 conferir.py novas-propostas.yaml`. Para comparar com a medição preservada, rode separadamente `python3 conferir.py bancada/propostas.yaml`. Medido em 22/12/2026 nesta máquina: cinco passaram, uma proposta de destrancar fechadura fictícia foi barrada, com código 1.
 4. ⚙️ Rode `python3 conferir.py config/automacoes.yaml`. As cinco automações de exemplo passam com código 0.
-5. 🧠 Em uma instalação de teste, faça um backup, ajuste os nomes das entidades e mescle os exemplos de configuração. Peça ao operador para rodar `homeassistant.check_config` e conferir o traço e o comportamento de cada regra isoladamente antes de usar na casa. Não testado em casa real.
+5. 🧠 Em uma instalação de teste, siga [o roteiro de backup, editor e validação](bancada/CENA-E-PAINEL.md). Uma entidade é o nome que a plataforma dá a um aparelho ou estado, como a luz da sala. Um traço mostra as etapas que uma tentativa da regra percorreu. Não testado em casa real.
 
 ## Escopo do conferidor
 

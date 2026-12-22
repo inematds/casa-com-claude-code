@@ -1,25 +1,25 @@
-# Monta un banco de pruebas para automatizaciones del hogar
+# Arma un banco de pruebas para automatizaciones del hogar
 
-Escribe la rutina en portugués, obtén una propuesta y sométela a una revisión estática local. Usa Python 3 y PyYAML 6. La verificación local es gratuita y se midió en este equipo el 22/12/2026. Para generar propuestas necesitas una suscripción activa a Claude Code. La etapa en el hogar requiere una instalación de prueba.
+Escribes la rutina en portugués, obtienes una propuesta y la sometes a una revisión estática local. Usa Python 3 y PyYAML 6. La verificación local es gratuita y se midió en este equipo el 22/12/2026. La generación de propuestas requiere una suscripción activa a Claude Code. La etapa en el hogar depende de una instalación de prueba.
 
 ```text
-Solicitud en portugués → propuesta en YAML → revisión local → revisión humana
+Solicitud en portugués → propuesta en YAML → revisión estática local → revisión humana
 ```
 
 - `CLAUDE.md` orienta al agente y exige una copia de seguridad y una revisión.
 - `conferir.py` lee un archivo de automatizaciones e imprime el resultado de cada propuesta.
-- `config/configuration.yaml` enlaza los ejemplos de automatización, escena y panel.
+- `config/configuration.yaml` conecta los ejemplos de automatización, escena y panel.
 - `config/automacoes.yaml`, `config/cenas.yaml` y `config/painel.yaml` contienen los ejemplos.
 - `bancada/` guarda las solicitudes, la salida original y el resultado observado.
 
 ## El proceso, de principio a fin
 
-1. 🧠 Crea una copia. Usa los archivos públicos o copia `conferir.py`, `CLAUDE.md`, `config/` y `bancada/` de tu copia a una carpeta vacía. Comprueba con `ls config` → cuatro archivos YAML.
-2. ⚙️ Prepara Python. Ejecuta `python3 -m venv .venv`, `. .venv/bin/activate` y `python -m pip install 'PyYAML>=6,<7'`. Comprueba con `python -c 'import yaml; print(yaml.__version__)'` → versión 6.
-3. 🤖 Si quieres generar propuestas, ejecuta `claude -p --tools '' < bancada/PEDIDO-MEDIDO.md > novas-propostas.yaml` con tu suscripción y sin claves de API en el entorno. Si la respuesta viene dentro de un bloque de código Markdown, usa solo el documento YAML. Para repetir exactamente la verificación que se midió, usa el archivo original guardado.
-4. ⚙️ Ejecuta `python conferir.py bancada/propostas.yaml` → cinco aprobadas, una bloqueada, código de salida 1. Ejecuta `python conferir.py config/automacoes.yaml` → cinco aprobadas, ninguna bloqueada, código de salida 0.
-5. 🧠 Haz una copia de seguridad de la instancia de prueba antes de copiar los cambios. Integra los archivos sin reemplazar la configuración existente. Valida con `homeassistant.check_config`, revisa las entidades y verifica una traza por automatización. La instalación en el hogar quedó pendiente de prueba.
+1. 🧠 Crea una copia. Ejecuta `git clone https://github.com/inematds/casa-com-claude-code.git` y `cd casa-com-claude-code`. Si prefieres, descarga el ZIP desde el botón Code de GitHub y abre la terminal en la carpeta que extrajiste. Verifica con `ls config` → cuatro archivos YAML.
+2. ⚙️ Prepara Python. Ejecuta `python3 -m venv .venv`, `. .venv/bin/activate` y `python -m pip install 'PyYAML>=6,<7'`. Verifica con `python -c 'import yaml; print(yaml.__version__)'` → versión 6.
+3. 🤖 Si quieres generar propuestas, instala [Claude Code](https://code.claude.com/docs/en/quickstart), ábrelo en la carpeta e inicia sesión con tu suscripción. Para el ejercicio, ejecuta `claude -p --tools '' < bancada/PEDIDOS.md > novas-propostas.yaml` con tu suscripción y sin claves de API en el entorno. Si la respuesta viene en un bloque de código Markdown, conserva solo el contenido YAML. Verifica que el archivo contenga seis elementos con alias y acciones. La solicitud original que se usó para la medición está en `bancada/PEDIDO-MEDIDO.md`.
+4. ⚙️ Si generaste nuevas propuestas, ejecuta `python conferir.py novas-propostas.yaml` → un resultado por elemento, código 0 si todos pasan o 1 si alguno se bloquea. Para repetir la medición, ejecuta `python conferir.py bancada/propostas.yaml` → cinco propuestas pasaron, una se bloqueó, código 1. Ejecuta `python conferir.py config/automacoes.yaml` → cinco pasaron, ninguna se bloqueó, código 0.
+5. 🧠 Sigue [los pasos de copia de seguridad, edición y validación](bancada/CENA-E-PAINEL.md) en una instalación de prueba de Home Assistant. En el editor de automatizaciones, el ID es el nombre que identifica a cada dispositivo. La traza es el registro de los pasos ejecutados. La verificación de la configuración debe terminar sin errores antes de habilitar la regla de prueba. Quedó pendiente la prueba en la instalación del hogar.
 
-La revisión local se ejecuta bajo demanda e imprime los resultados en la terminal. En la instancia de prueba de Home Assistant, pausa la automatización desde el editor si se comporta de forma inesperada. Lee la traza antes de hacer ajustes. Si la revisión bloquea una acción fuera del alcance previsto, mantenla fuera de la configuración y revísala manualmente.
+La revisión estática se ejecuta bajo demanda y muestra los resultados en la terminal. En la instalación de prueba de Home Assistant, pausa la automatización desde el editor si el comportamiento es inesperado. Lee la traza antes de hacer ajustes. Si la revisión bloquea una acción fuera del alcance, déjala fuera de la configuración y revísala manualmente.
 
-Ejecuta también `python conferir.py novas-propostas.yaml` si generaste una propuesta. El banco reutilizable incluye [seis pedidos cotidianos](bancada/PEDIDOS.md) y los [ejercicios de escena y panel en portugués](bancada/CENA-E-PAINEL.md) muestran qué comparar y cómo probar en la interfaz.
+Si generaste una propuesta, verifícala también con `python conferir.py novas-propostas.yaml`. El banco de pruebas reutilizable incluye [seis solicitudes cotidianas](bancada/PEDIDOS.md). [Los ejercicios de escena y panel](bancada/CENA-E-PAINEL.md) muestran qué comparar y cómo hacer las pruebas en la interfaz.
