@@ -14,6 +14,28 @@ As três visões estão disponíveis: trilha no guia, implementação no playboo
 
 🎬 Vídeo: em produção.
 
+## O que vem no kit
+
+Este kit serve para transformar uma rotina da casa em regra escrita e fazer uma primeira conferência no computador, sem ligar nenhum aparelho. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Conferidor de automações](conferir.py)**: lê as regras e mostra quais passaram e quais barrou, com o motivo; só aceita ligar ou desligar luz e ventilador.
+- **[Seis pedidos prontos](bancada/PEDIDOS.md)**: pede ao Claude Code seis regras do dia a dia, como apagar a luz da sala às 23h, com aparelhos inventados.
+- **[Cinco automações de exemplo](config/automacoes.yaml)**: mostra regras prontas de luz e ventilador por horário, movimento, umidade e temperatura, com aparelhos inventados.
+- **[Cena de exemplo](config/cenas.yaml)**: mostra como escrever uma cena, que é o estado desejado dos aparelhos: aqui, a luz da sala ligada para leitura.
+- **[Painel de exemplo](config/painel.yaml)**: mostra como montar uma tela simples com duas luzes e a umidade do banheiro.
+- **[Configuração que junta tudo](config/configuration.yaml)**: liga as automações, a cena e o painel de exemplo para uso em um Home Assistant de teste.
+- **[Regras para o Claude Code](CLAUDE.md)**: orienta a IA a trabalhar só na cópia, fazer backup, mostrar o que mudou e esperar a sua revisão.
+
+**O que vem junto**
+
+- **[Exercícios de cena e painel](bancada/CENA-E-PAINEL.md)**: traz dois pedidos para treinar, diz o que comparar e lista os passos para levar a ideia a uma instalação de teste.
+- **[Teste com uma regra proibida](bancada/propostas.yaml)**: reúne seis propostas geradas pela IA; uma destranca uma fechadura inventada e serve para ver o conferidor barrar.
+- **[Pedido original do teste](bancada/PEDIDO-MEDIDO.md)**: guarda o texto que gerou as seis propostas do teste, incluindo a que deve ser barrada.
+- **[Resultado do teste](bancada/resultado.txt)**: registra o que o conferidor respondeu: cinco propostas passaram e uma foi barrada. Dá para comparar com o seu.
+- **[Manual passo a passo](PLAYBOOK.md)**: explica como baixar o kit, preparar o Python, gerar propostas e fazer a primeira conferência.
+
 ## Instalação técnica
 
 Use Python 3 com PyYAML. Se quiser gerar suas propostas, instale e abra o Claude Code pelo [guia da Anthropic](https://code.claude.com/docs/en/quickstart). Abra um terminal na pasta que recebeu do GitHub. O conferidor é gratuito. A geração com Claude Code usou assinatura ativa.

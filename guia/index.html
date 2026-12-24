@@ -316,7 +316,7 @@
 </div><figure class="f1"><img alt="Maquete com sensor e luz doméstica" src="assets/hero.png" width="1100" height="733"/></figure></div></header>
 
 <main>
-<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">Em uma frase</p>
+<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">Para que serve este kit</p>
 <p class="frase"><strong>Descreva uma rotina da casa ao Claude Code e confira o arquivo antes de levar a ideia ao Home Assistant, a plataforma que coordena os dispositivos da casa.</strong> O kit mostra como preparar uma automação, uma cena e um painel em uma cópia separada. Você consegue fazer a primeira conferência sem ligar nenhum aparelho. Para testar com dispositivos, use uma instalação de teste do Home Assistant.</p>
 <h2>O que vai no arquivo?</h2><p class="sub">YAML é um formato de texto usado pelo Home Assistant para descrever regras. O Claude Code é uma ferramenta que pode escrever e revisar esses arquivos a partir de um pedido em linguagem comum.</p>
 <p class="analogia"><b>Como no dia a dia:</b> a regra funciona como um bilhete para quem toma conta da casa. Diga quando agir, em que situação e o que fazer.</p></div></div></section>
@@ -340,6 +340,36 @@
 <section id="importantes"><div class="wrap"><p class="kicker">Antes de aplicar</p><h2>O que a conferência cobre</h2><div class="questao"><h3 class="q-tit"><span>1</span> O resultado positivo serve para quê?</h3><p>Diz que a proposta cabe no formato e nas ações que o kit confere. Antes de levar para a casa, faça um backup, revise os aparelhos envolvidos e valide em uma instalação de teste.</p></div></div></section>
 <section id="custos"><div class="wrap"><p class="kicker">Custos</p><h2>O que gasta IA</h2><div class="tabela-wrap"><table class="tabela"><thead><tr><th>Etapa</th><th>Quem faz</th><th>O que gasta</th><th>Onde muda</th></tr></thead><tbody><tr><th>Gerar rascunho</th><td>Claude Code</td><td>Uso da assinatura</td><td>Opção de modelo da sessão</td></tr><tr><th>Conferir o arquivo</th><td>Conferidor Python</td><td>Zero uso de IA</td><td>Etapa local</td></tr></tbody></table></div></div></section>
 <section id="precisa"><div class="wrap"><p class="kicker">Para começar</p><h2>O que você precisa ter</h2><div class="duas"><div class="bloco"><h3>Na bancada</h3><p>Um computador com Python, a linguagem que executa o conferidor. Os passos estão no manual. A bancada aceita a proposta já incluída.</p></div><div class="bloco"><h3>Na casa</h3><p>Home Assistant em ambiente de teste com os aparelhos cadastrados. A montagem em casa real ficou sem teste.</p></div></div></div></section>
+<section id="kit"><div class="wrap">
+<p class="kicker">O que vem no kit</p>
+<h2>Tudo o que você recebe, em uma lista</h2>
+<p class="sub">Este kit serve para transformar uma rotina da casa em regra escrita e fazer uma primeira conferência no computador, sem ligar nenhum aparelho. Para isso, você recebe tudo o que está na lista abaixo. O kit é grátis e a conferência roda no seu computador com Python; gerar propostas novas com o Claude Code pede assinatura ativa.</p>
+<div class="duas">
+<div class="bloco">
+<h3>As peças principais</h3>
+<ul class="lista sim">
+<li><div><strong>Conferidor de automações</strong><span>lê as regras e mostra quais passaram e quais barrou, com o motivo; só aceita ligar ou desligar luz e ventilador.</span></div></li>
+<li><div><strong>Seis pedidos prontos</strong><span>pede ao Claude Code seis regras do dia a dia, como apagar a luz da sala às 23h, com aparelhos inventados.</span></div></li>
+<li><div><strong>Cinco automações de exemplo</strong><span>mostra regras prontas de luz e ventilador por horário, movimento, umidade e temperatura, com aparelhos inventados.</span></div></li>
+<li><div><strong>Cena de exemplo</strong><span>mostra como escrever uma cena, que é o estado desejado dos aparelhos: aqui, a luz da sala ligada para leitura.</span></div></li>
+<li><div><strong>Painel de exemplo</strong><span>mostra como montar uma tela simples com duas luzes e a umidade do banheiro.</span></div></li>
+<li><div><strong>Configuração que junta tudo</strong><span>liga as automações, a cena e o painel de exemplo para uso em um Home Assistant de teste.</span></div></li>
+<li><div><strong>Regras para o Claude Code</strong><span>orienta a IA a trabalhar só na cópia, fazer backup, mostrar o que mudou e esperar a sua revisão.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O que vem junto</h3>
+<ul class="lista sim">
+<li><div><strong>Exercícios de cena e painel</strong><span>traz dois pedidos para treinar, diz o que comparar e lista os passos para levar a ideia a uma instalação de teste.</span></div></li>
+<li><div><strong>Teste com uma regra proibida</strong><span>reúne seis propostas geradas pela IA; uma destranca uma fechadura inventada e serve para ver o conferidor barrar.</span></div></li>
+<li><div><strong>Pedido original do teste</strong><span>guarda o texto que gerou as seis propostas do teste, incluindo a que deve ser barrada.</span></div></li>
+<li><div><strong>Resultado do teste</strong><span>registra o que o conferidor respondeu: cinco propostas passaram e uma foi barrada. Dá para comparar com o seu.</span></div></li>
+<li><div><strong>Manual passo a passo</strong><span>explica como baixar o kit, preparar o Python, gerar propostas e fazer a primeira conferência.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
 <section id="comecar"><div class="wrap"><div class="col"><p class="kicker">Na prática</p><h2>Cole este pedido no Claude Code</h2><ol class="tres"><li><p>Use o <a href="https://code.claude.com/docs/en/quickstart">guia oficial do Claude Code</a> para instalar e entrar. Abra o programa numa pasta de bancada.</p></li><li><p>Cole o pedido abaixo e revise a proposta.</p></li><li><p>Compare seu arquivo com o teste preservado no kit.</p></li></ol>
 <div class="pedido"><div class="pedido-barra"><p>Pedido para a sua IA</p><button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button></div><pre id="pedidoTxt">Leia o README e o CLAUDE.md de https://github.com/inematds/casa-com-claude-code. Mostre como a bancada funciona. Com meu sim, copie o kit para uma pasta de teste e rode a proposta de exemplo. Depois rascunhe uma regra com nomes fictícios para ligar uma luz do corredor ao detectar movimento depois do pôr do sol. Mostre o que mudou e rode o conferidor local. Deixe a configuração da casa intacta.</pre></div>
 <span aria-live="polite" class="vh" id="aviso" role="status"></span><div class="cartoes3"><div class="bloco"><h3>Trilha</h3><p>Comece pela ideia, leia a proposta e compare os resultados.</p></div><div class="bloco"><h3>Kit de apoio</h3><p>Baixe os arquivos no <a href="https://github.com/inematds/casa-com-claude-code">GitHub</a>.</p></div><div class="bloco"><h3>Construção</h3><p><a href="https://github.com/inematds/casa-com-claude-code/blob/main/PLAYBOOK.md">Construir do zero</a> · <a href="https://github.com/inematds/casa-com-claude-code/blob/main/README.md">Manual técnico</a></p></div></div>

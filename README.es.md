@@ -14,6 +14,28 @@ Las tres perspectivas están disponibles en la guía, el playbook y este reposit
 
 🎬 Video en producción.
 
+## Qué incluye el kit
+
+Este kit te ayuda a convertir una rutina de tu casa en una regla escrita y a hacer una primera revisión en tu computadora sin encender ningún dispositivo. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Verificador de automatizaciones](conferir.py)**: lee las reglas, muestra cuáles pasaron la verificación y explica por qué bloqueó las demás. Solo acepta acciones que enciendan o apaguen luces y ventiladores.
+- **[Seis instrucciones listas para usar (en portugués)](bancada/PEDIDOS.md)**: le pide a Claude Code seis reglas del día a día con dispositivos ficticios, como apagar la luz de la sala a las 11 de la noche.
+- **[Cinco automatizaciones de ejemplo](config/automacoes.yaml)**: muestra reglas listas para usar que controlan luces y ventiladores según la hora, el movimiento, la humedad o la temperatura, con dispositivos ficticios.
+- **[Escena de ejemplo](config/cenas.yaml)**: muestra cómo escribir una escena que guarda la configuración que quieres para tus dispositivos, como dejar encendida la luz de la sala para leer.
+- **[Panel de ejemplo](config/painel.yaml)**: muestra cómo armar un panel sencillo que reúne dos luces y la humedad del baño en una sola pantalla.
+- **[Configuración que reúne todo](config/configuration.yaml)**: integra las automatizaciones, la escena y el panel de ejemplo para que puedas usarlos en una instalación de prueba de Home Assistant.
+- **[Reglas para Claude Code (en portugués)](CLAUDE.md)**: indica a la IA que trabaje solo en la copia, haga una copia de seguridad, muestre los cambios y espere a que los revises.
+
+**Qué más incluye**
+
+- **[Ejercicios de escena y panel (en portugués)](bancada/CENA-E-PAINEL.md)**: incluye dos instrucciones para practicar, te indica qué comparar y enumera los pasos para llevar la idea a una instalación de prueba.
+- **[Prueba con una regla no permitida](bancada/propostas.yaml)**: reúne seis propuestas generadas por la IA. Una desbloquea una cerradura ficticia y sirve para comprobar que el verificador la bloquee.
+- **[Instrucción original de la prueba (en portugués)](bancada/PEDIDO-MEDIDO.md)**: guarda el texto que generó las seis propuestas de la prueba, incluida la que el verificador debe bloquear.
+- **[Resultado de la prueba](bancada/resultado.txt)**: registra el resultado de la verificación. Cinco propuestas pasaron y el verificador bloqueó una. Puedes compararlo con tu resultado.
+- **[Manual paso a paso](PLAYBOOK.es.md)**: explica cómo descargar el kit, preparar Python, generar propuestas y hacer la primera revisión.
+
 ## Instalación técnica
 
 Usa Python 3 con PyYAML. Si quieres generar tus propias propuestas, instala y abre Claude Code siguiendo la [guía de Anthropic](https://code.claude.com/docs/en/quickstart). Abre una terminal en la carpeta que descargaste de GitHub. El verificador es gratuito. Para generar las propuestas con Claude Code se usó una suscripción activa.

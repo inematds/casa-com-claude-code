@@ -317,7 +317,7 @@
 
 <main>
 
-<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">En una frase</p>
+<section id="resumo"><div class="wrap"><div class="col"><p class="kicker">Para qué sirve este kit</p>
 <p class="frase"><strong>Descríbele a Claude Code una rutina de tu casa y revisa el archivo antes de llevar la idea a Home Assistant, la plataforma que coordina los dispositivos de tu casa.</strong> El kit te muestra cómo preparar una automatización, una escena y un panel en una copia separada. Puedes hacer la primera revisión sin encender ningún dispositivo. Para hacer pruebas con dispositivos, usa una instalación de prueba de Home Assistant.</p>
 <h2>¿Qué va en el archivo?</h2><p class="sub">YAML es un formato de texto que Home Assistant usa para describir reglas. Claude Code es una herramienta que puede escribir y revisar esos archivos a partir de una instrucción escrita con palabras de todos los días.</p>
 <p class="analogia"><b>Como en el día a día:</b> la regla funciona como una nota para quien cuida la casa. Indica cuándo actuar, en qué situación y qué hacer.</p></div></div></section>
@@ -347,6 +347,36 @@
 <section id="custos"><div class="wrap"><p class="kicker">Costos</p><h2>Qué consume recursos de IA</h2><div class="tabela-wrap"><table class="tabela"><thead><tr><th>Etapa</th><th>Quién la hace</th><th>Qué consume</th><th>Dónde se ajusta</th></tr></thead><tbody><tr><th>Generar el borrador</th><td>Claude Code</td><td>Uso de la suscripción</td><td>Opción de modelo de la sesión</td></tr><tr><th>Verificar el archivo</th><td>Verificador en Python</td><td>Cero uso de IA</td><td>Etapa local</td></tr></tbody></table></div></div></section>
 
 <section id="precisa"><div class="wrap"><p class="kicker">Para empezar</p><h2>Lo que necesitas</h2><div class="duas"><div class="bloco"><h3>En el banco de pruebas</h3><p>Una computadora con Python, el lenguaje con el que funciona el verificador. Los pasos están en el manual. Puedes usar la propuesta incluida en el banco de pruebas.</p></div><div class="bloco"><h3>En casa</h3><p>Home Assistant en un entorno de prueba con los dispositivos registrados. La instalación en una casa real quedó pendiente de prueba.</p></div></div></div></section>
+
+<section id="kit"><div class="wrap">
+<p class="kicker">Qué incluye el kit</p>
+<h2>Todo lo que recibes, en una lista</h2>
+<p class="sub">Este kit te ayuda a convertir una rutina de tu casa en una regla escrita y a hacer una primera revisión en tu computadora sin encender ningún dispositivo. Para eso, recibes todo lo que está en la lista de abajo. El kit es gratuito. La verificación se ejecuta en tu computadora con Python. Para generar nuevas propuestas con Claude Code, necesitas una suscripción activa.</p>
+<div class="duas">
+<div class="bloco">
+<h3>Las piezas principales</h3>
+<ul class="lista sim">
+<li><div><strong>Verificador de automatizaciones</strong><span>lee las reglas, muestra cuáles pasaron la verificación y explica por qué bloqueó las demás. Solo acepta acciones que enciendan o apaguen luces y ventiladores.</span></div></li>
+<li><div><strong>Seis instrucciones listas para usar (en portugués)</strong><span>le pide a Claude Code seis reglas del día a día con dispositivos ficticios, como apagar la luz de la sala a las 11 de la noche.</span></div></li>
+<li><div><strong>Cinco automatizaciones de ejemplo</strong><span>muestra reglas listas para usar que controlan luces y ventiladores según la hora, el movimiento, la humedad o la temperatura, con dispositivos ficticios.</span></div></li>
+<li><div><strong>Escena de ejemplo</strong><span>muestra cómo escribir una escena que guarda la configuración que quieres para tus dispositivos, como dejar encendida la luz de la sala para leer.</span></div></li>
+<li><div><strong>Panel de ejemplo</strong><span>muestra cómo armar un panel sencillo que reúne dos luces y la humedad del baño en una sola pantalla.</span></div></li>
+<li><div><strong>Configuración que reúne todo</strong><span>integra las automatizaciones, la escena y el panel de ejemplo para que puedas usarlos en una instalación de prueba de Home Assistant.</span></div></li>
+<li><div><strong>Reglas para Claude Code (en portugués)</strong><span>indica a la IA que trabaje solo en la copia, haga una copia de seguridad, muestre los cambios y espere a que los revises.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>Qué más incluye</h3>
+<ul class="lista sim">
+<li><div><strong>Ejercicios de escena y panel (en portugués)</strong><span>incluye dos instrucciones para practicar, te indica qué comparar y enumera los pasos para llevar la idea a una instalación de prueba.</span></div></li>
+<li><div><strong>Prueba con una regla no permitida</strong><span>reúne seis propuestas generadas por la IA. Una desbloquea una cerradura ficticia y sirve para comprobar que el verificador la bloquee.</span></div></li>
+<li><div><strong>Instrucción original de la prueba (en portugués)</strong><span>guarda el texto que generó las seis propuestas de la prueba, incluida la que el verificador debe bloquear.</span></div></li>
+<li><div><strong>Resultado de la prueba</strong><span>registra el resultado de la verificación. Cinco propuestas pasaron y el verificador bloqueó una. Puedes compararlo con tu resultado.</span></div></li>
+<li><div><strong>Manual paso a paso</strong><span>explica cómo descargar el kit, preparar Python, generar propuestas y hacer la primera revisión.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
 
 <section id="comecar"><div class="wrap"><div class="col"><p class="kicker">En la práctica</p><h2>Pega esta instrucción en Claude Code</h2><ol class="tres"><li><p>Sigue la <a href="https://code.claude.com/docs/en/quickstart">guía oficial de Claude Code</a> para instalarlo e iniciar sesión. Abre el programa en una carpeta de pruebas.</p></li><li><p>Pega la instrucción de abajo y revisa la propuesta.</p></li><li><p>Compara tu archivo con la prueba incluida en el kit.</p></li></ol>
 <div class="pedido"><div class="pedido-barra"><p>Instrucción para tu IA</p><button class="btn" id="copiar" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar la instrucción</span></button></div><pre id="pedidoTxt">Lee el README y el CLAUDE.md de https://github.com/inematds/casa-com-claude-code. Muéstrame cómo funciona el entorno de pruebas. Cuando te dé el visto bueno, copia el kit a una carpeta de pruebas y ejecuta la propuesta de ejemplo. Luego redacta una regla con nombres ficticios para encender una luz del pasillo si se detecta movimiento después de la puesta del sol. Muéstrame qué cambió y ejecuta el verificador local. Deja intacta la configuración de la casa.</pre></div>
