@@ -14,6 +14,13 @@ As três visões estão disponíveis: trilha no guia, implementação no playboo
 
 🎬 Vídeo: em produção.
 
+## Quanto custa
+
+O guia, o kit e o conferidor são gratuitos. Para gerar suas próprias regras, você precisa de uma assinatura ativa do Claude Code; confira o preço no site oficial. O kit não usa API com cobrança por uso. Para testar com aparelhos, você precisa ter o Home Assistant e os dispositivos.
+
+- **🧠 IA:** O Claude Code escreve as propostas de automação, cena e painel. Cada pedido gasta o limite do seu plano.
+- **⚙️ Programa, sem IA:** O conferidor em Python lê as automações no seu computador e mostra o que passou ou foi barrado. Não gasta IA.
+
 ## O que vem no kit
 
 Este kit serve para transformar uma rotina da casa em regra escrita e fazer uma primeira conferência no computador, sem ligar nenhum aparelho. Para isso, você recebe:

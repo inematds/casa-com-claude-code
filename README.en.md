@@ -14,6 +14,13 @@ The guide provides the learning path, the playbook covers implementation, and th
 
 🎬 Video in production.
 
+## How much it costs
+
+The guide, the kit, and the checker are free. To generate your own rules, you need an active Claude Code subscription; check the price on the official website. The kit doesn't use a pay-per-use API. To test with devices, you need Home Assistant and the devices.
+
+- **🧠 AI:** Claude Code writes the automation, scene, and dashboard proposals. Each prompt uses up part of your plan's limit.
+- **⚙️ Software, no AI:** The Python checker reads the automations on your computer and shows what passed or was blocked. It doesn't use AI.
+
 ## What’s in the kit
 
 This kit helps you turn a household routine into a written rule and run a first check on your computer without turning on any devices. Here’s what you get:

@@ -14,6 +14,13 @@ Las tres perspectivas están disponibles en la guía, el playbook y este reposit
 
 🎬 Video en producción.
 
+## Cuánto cuesta
+
+La guía, el kit y el verificador son gratuitos. Para generar tus propias reglas, necesitas una suscripción activa de Claude Code; consulta el precio en el sitio oficial. El kit no usa API con cobro por uso. Para hacer pruebas con dispositivos, necesitas tener Home Assistant y los dispositivos.
+
+- **🧠 IA:** Claude Code escribe las propuestas de automatización, escena y panel. Cada solicitud consume el límite de tu plan.
+- **⚙️ Programa, sin IA:** El verificador en Python lee las automatizaciones en tu computadora y muestra qué pasó la revisión y qué quedó bloqueado. No consume IA.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a convertir una rutina de tu casa en una regla escrita y a hacer una primera revisión en tu computadora sin encender ningún dispositivo. Para eso, recibes lo siguiente:
